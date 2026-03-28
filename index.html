@@ -2,7 +2,7 @@
 <html lang="bn">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <title>Madmam Ji | The Luxury Edition by Ayan</title>
     <style>
         /* --- HIGH-END DESIGN SYSTEM --- */
@@ -21,161 +21,125 @@
         * { margin: 0; padding: 0; box-sizing: border-box; cursor: crosshair; }
         
         body {
-            height: 100vh; background: var(--bg); color: white;
-            font-family: 'Poppins', sans-serif; overflow: hidden;
+            min-height: 100vh; background: var(--bg); color: white;
+            font-family: 'Poppins', sans-serif; overflow-x: hidden;
             display: flex; justify-content: center; align-items: center;
-            perspective: 1000px;
+            perspective: 1000px; padding: 20px;
         }
 
-        /* --- ADVANCED BACKGROUND CANVAS --- */
         #bg-canvas { position: fixed; top: 0; left: 0; width: 100%; height: 100%; z-index: -1; }
 
         /* --- TOP NAVIGATION BAR --- */
         .top-navbar {
-            position: fixed; top: 0; width: 100%; height: 80px;
-            padding: 0 50px; display: flex; justify-content: space-between;
+            position: fixed; top: 0; width: 100%; height: auto;
+            padding: 15px 20px; display: flex; justify-content: space-between;
             align-items: center; z-index: 1000;
-            background: linear-gradient(to bottom, rgba(0,0,0,0.8), transparent);
+            background: linear-gradient(to bottom, rgba(0,0,0,0.9), transparent);
         }
 
         .brand-ayan {
-            font-family: 'Playfair Display', serif; font-size: 1.6rem;
-            color: var(--pink); letter-spacing: 3px; font-style: italic;
-            text-shadow: var(--neon-glow); animation: glowAyan 2s infinite alternate;
-        }
-        @keyframes glowAyan { from { opacity: 0.7; } to { opacity: 1; text-shadow: 0 0 30px var(--pink); } }
-
-        .header-center-msg {
-            font-size: 0.8rem; color: var(--gold); font-weight: 900;
-            letter-spacing: 2px; text-transform: uppercase;
+            font-family: 'Playfair Display', serif; font-size: 0.9rem;
+            color: var(--pink); letter-spacing: 1px; font-weight: bold;
         }
 
-        .live-info {
-            display: flex; flex-direction: column; align-items: flex-end;
-            font-family: 'Poppins'; color: var(--pink);
-        }
-
-        .clock-box { font-size: 1.2rem; font-weight: 900; letter-spacing: 1px; }
-        .date-box { font-size: 0.7rem; color: #888; text-transform: uppercase; }
+        .live-info { text-align: right; color: var(--pink); }
+        .clock-box { font-size: 0.9rem; font-weight: 900; }
+        .date-box { font-size: 0.6rem; color: #888; }
 
         /* --- LUXURY FLOATING CARD --- */
         .master-card {
-            width: 90%; max-width: 950px; padding: 70px 60px;
-            background: var(--card-glass); border-radius: 70px;
+            width: 100%; max-width: 950px; padding: 40px 20px;
+            background: var(--card-glass); border-radius: 30px;
             border: 1px solid rgba(255, 77, 109, 0.2);
             text-align: center; position: relative; z-index: 100;
-            box-shadow: 0 40px 100px rgba(0,0,0,0.8);
-            transform-style: preserve-3d; transition: 0.5s;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.8);
+            margin-top: 60px;
         }
 
         .name-container {
             display: flex; justify-content: center; align-items: center;
-            gap: 30px; margin-bottom: 35px; min-height: 120px;
+            gap: 10px; margin-bottom: 20px; min-height: 80px;
         }
 
         .bidiwya-text {
-            font-family: 'Dancing Script', cursive; font-size: 7.5rem;
-            color: white; text-shadow: 0 0 50px var(--pink);
+            font-family: 'Dancing Script', cursive; font-size: 3.5rem;
+            color: white; text-shadow: 0 0 30px var(--pink);
         }
 
-        .typing-cursor {
-            width: 5px; height: 80px; background: var(--pink);
-            display: inline-block; margin-left: 10px; animation: blinkCur 0.8s infinite;
-        }
-        @keyframes blinkCur { 50% { opacity: 0; } }
-
-        .side-icon {
-            font-size: 5rem; filter: drop-shadow(0 0 25px var(--pink));
-            animation: heartBeat 1.2s infinite ease-in-out;
-        }
-        @keyframes heartBeat { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.15); } }
+        .side-icon { font-size: 2rem; }
 
         .tagline-text {
-            font-size: 1.4rem; color: #ececec; margin-bottom: 50px;
-            font-family: 'Handlee', cursive; max-width: 80%; margin-left: auto; margin-right: auto;
+            font-size: 1rem; color: #ececec; margin-bottom: 30px;
+            font-family: 'Handlee', cursive; line-height: 1.5;
         }
 
-        /* --- GRID BUTTON SYSTEM --- */
+        /* --- GRID BUTTON SYSTEM (Mobile Friendly) --- */
         .btn-wrapper {
-            display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px;
+            display: grid; grid-template-columns: 1fr; gap: 12px;
         }
 
         .btn-main {
-            padding: 22px; border-radius: 45px; border: 1.5px solid var(--dark-pink);
-            background: rgba(255, 77, 109, 0.03); color: white; cursor: pointer;
-            font-weight: 600; text-decoration: none; transition: 0.5s;
-            display: flex; align-items: center; justify-content: center; gap: 15px;
-            font-size: 1.1rem; position: relative; overflow: hidden;
+            padding: 15px; border-radius: 20px; border: 1.5px solid var(--dark-pink);
+            background: rgba(255, 77, 109, 0.05); color: white; text-decoration: none;
+            font-weight: 600; font-size: 1rem; display: flex; align-items: center;
+            justify-content: center; gap: 10px; transition: 0.3s;
         }
 
-        .btn-main::before {
-            content: ''; position: absolute; top: 0; left: -100%; width: 100%; height: 100%;
-            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.1), transparent);
-            transition: 0.5s;
-        }
-        .btn-main:hover::before { left: 100%; }
-
-        .btn-main:hover {
-            background: var(--pink); box-shadow: 0 0 40px var(--pink);
-            transform: translateY(-5px) scale(1.02); color: white;
-        }
+        .btn-main:active { transform: scale(0.95); background: var(--pink); }
 
         .btn-special {
-            grid-column: span 2; background: linear-gradient(45deg, var(--dark-pink), #ff758c, var(--dark-pink));
-            background-size: 200% auto; border: none; font-weight: 900; height: 75px;
-            font-size: 1.5rem; animation: gradShift 3s infinite linear;
+            background: linear-gradient(45deg, var(--dark-pink), #ff758c);
+            font-weight: 900; border: none;
         }
-        @keyframes gradShift { 0% { background-position: 0% 50%; } 100% { background-position: 200% 50%; } }
 
-        /* --- ADVANCED MODAL SYSTEM --- */
+        /* --- MODALS --- */
         .overlay-bg {
             display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%;
-            background: rgba(0,0,0,0.98); z-index: 99999;
-            justify-content: center; align-items: center; backdrop-filter: blur(20px);
+            background: rgba(0,0,0,0.95); z-index: 99999;
+            justify-content: center; align-items: center; padding: 20px;
         }
 
         .modal-card-ui {
-            background: #0a0a0a; border: 2px solid var(--pink); padding: 60px;
-            border-radius: 60px; text-align: center; width: 95%; max-width: 550px;
-            box-shadow: 0 0 80px rgba(255, 77, 109, 0.2);
-            animation: slideIn 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            background: #0a0a0a; border: 2px solid var(--pink); padding: 30px 20px;
+            border-radius: 30px; text-align: center; width: 100%;
         }
-        @keyframes slideIn { from { transform: translateY(100px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+
+        #game-canvas-area {
+            width: 100%; height: 250px; background: #000; border-radius: 20px;
+            position: relative; overflow: hidden; margin: 15px 0;
+        }
 
         .close-ui-btn {
-            margin-top: 35px; padding: 15px 50px; border-radius: 50px;
-            background: var(--pink); border: none; font-weight: 900;
-            color: white; cursor: pointer; transition: 0.3s;
+            margin-top: 20px; padding: 12px 30px; border-radius: 25px;
+            background: var(--pink); border: none; color: white; font-weight: bold;
         }
 
-        /* --- INTERACTIVE GAME AREA --- */
-        #game-canvas-area {
-            width: 100%; height: 320px; background: #000; border: 2px dashed var(--dark-pink);
-            margin: 20px 0; border-radius: 40px; position: relative; overflow: hidden;
-        }
-        .target-heart { position: absolute; font-size: 50px; cursor: pointer; user-select: none; z-index: 5; }
-
-        /* --- DOLL NAVIGATION --- */
+        /* --- BOTTOM DOLLS --- */
         .bottom-dolls {
-            position: absolute; bottom: 40px; width: 100%;
-            display: flex; justify-content: space-between; padding: 0 100px;
+            position: fixed; bottom: 20px; width: 100%;
+            display: flex; justify-content: space-around; padding: 0 20px;
         }
-        .doll-unit { text-align: center; cursor: pointer; transition: 0.4s; }
-        .doll-unit:hover { transform: translateY(-20px) rotate(10deg); }
-        .doll-icon-img { font-size: 100px; filter: drop-shadow(0 0 30px var(--pink)); }
-        .doll-tag { font-size: 0.8rem; font-weight: 900; color: #666; letter-spacing: 3px; margin-top: 15px; }
+        .doll-icon-img { font-size: 50px; }
+        .doll-tag { font-size: 0.6rem; color: #888; font-weight: bold; }
 
-        /* --- CLICK RAIN --- */
+        /* --- MEDIA QUERIES FOR DESKTOP --- */
+        @media (min-width: 768px) {
+            .btn-wrapper { grid-template-columns: repeat(2, 1fr); }
+            .btn-special { grid-column: span 2; }
+            .bidiwya-text { font-size: 6rem; }
+            .brand-ayan { font-size: 1.5rem; }
+            .doll-icon-img { font-size: 80px; }
+            .master-card { padding: 60px; }
+        }
+
         .rain-element {
             position: fixed; pointer-events: none; animation: rainFall 2s linear forwards;
-            font-size: 2.5rem; z-index: 100000;
+            font-size: 2rem; z-index: 100000;
         }
         @keyframes rainFall {
-            0% { transform: translateY(-50px) scale(0) rotate(0); opacity: 0; }
-            30% { opacity: 1; }
-            100% { transform: translateY(100vh) scale(1.5) rotate(720deg); opacity: 0; }
+            0% { transform: translateY(-20px) rotate(0); opacity: 0; }
+            100% { transform: translateY(100vh) rotate(360deg); opacity: 0; }
         }
-
     </style>
 </head>
 <body onclick="spawnRain(event)">
@@ -183,99 +147,87 @@
     <canvas id="bg-canvas"></canvas>
 
     <div class="top-navbar">
-        <div class="brand-ayan">MADE BY AYAN</div>
-        <div class="header-center-msg"><h2>⭐ SMALL AND CUTE  MADMAM JI WEBSITE ⭐</h2></div>
+        <div class="brand-ayan">AYAN</div>
         <div class="live-info">
-            <div class="clock-box" id="time-display">00:00:00 AM</div>
-            <div class="date-box" id="date-display">SATURDAY, MARCH 2026</div>
+            <div class="clock-box" id="time-display">00:00:00</div>
+            <div class="date-box" id="date-display">LOADING...</div>
         </div>
     </div>
 
-    <div class="master-card" id="main-ui-card">
+    <div class="master-card">
         <div class="name-container">
-            <span class="side-icon">💖💞</span>
             <h1 class="bidiwya-text" id="type-text-target"></h1>
-            <span class="typing-cursor" id="cursor-blink"></span>
-            <span class="side-icon">❤️‍🩹💝</span>
         </div>
         
-        <p class="tagline-text">বলুন বলুন ম্যাডাম জী, কেমন লাগলো অয়নের এই ছোট ওয়েবসাইট টা? ১০ এর মধ্যে কত রেট করবেন বিদ্বীয়া? 🤗 💞</p>
+        <p class="tagline-text">বলুন ম্যাডাম জী, কেমন লাগলো অয়নের এই ছোট ওয়েবসাইট টা? ১০ এর মধ্যে কত রেট করবেন বিদ্বীয়া? 🤗</p>
 
         <div class="btn-wrapper">
             <a href="https://domical-pamela-lambently.ngrok-free.dev/app/" target="_blank" class="btn-main">🤖 Friday AI</a>
             <a href="https://ayandolui001-stack.github.io/madmam-ji/" target="_blank" class="btn-main">💖 Special Gift</a>
             <a href="https://ayandolui001-stack.github.io/madmam-ji-Brithday/" target="_blank" class="btn-main btn-special">🎂 Birth Day Surprise 🎈</a>
-            <button class="btn-main" onclick="openModal('rate-modal')">⭐ রেট করুন (Rate)</button>
-            <button class="btn-main" onclick="openModal('game-modal')">🎮 হার্ট গেম (Game)</button>
+            <button class="btn-main" onclick="openModal('rate-modal')">⭐ রেট করুন</button>
+            <button class="btn-main" onclick="openModal('game-modal')">🎮 হার্ট গেম</button>
         </div>
     </div>
 
     <div class="overlay-bg" id="rate-modal">
         <div class="modal-card-ui">
-            <h2 style="color:var(--pink); font-size: 2.5rem;">আপনার মূল্যবান রেটিং</h2>
-            <div id="star-row-ui" style="font-size: 48px; margin: 35px 0; cursor: pointer; display: flex; justify-content: center; gap: 15px;"></div>
-            <p id="feedback-txt" style="font-weight: bold; color: var(--gold); font-size: 1.2rem;"></p>
+            <h2 style="color:var(--pink);">রেটিং দিন</h2>
+            <div id="star-row-ui" style="font-size: 30px; margin: 20px 0; display: flex; justify-content: center; gap: 8px;"></div>
+            <p id="feedback-txt" style="color: var(--gold);"></p>
             <button class="close-ui-btn" onclick="openModal('rate-modal')">বন্ধ করুন</button>
         </div>
     </div>
 
     <div class="overlay-bg" id="game-modal">
         <div class="modal-card-ui">
-            <h2 style="color:var(--pink); font-size: 2.2rem;">💖 হার্ট হান্টার গেম 💖</h2>
-            <div style="font-size: 1.5rem; color: var(--gold); margin: 15px 0;">
-                স্কোর: <span id="live-score">0</span> | সময়: <span id="game-timer">15</span>s
-            </div>
+            <h3 style="color:var(--pink);">💖 হার্ট হান্টার 💖</h3>
+            <p>স্কোর: <span id="live-score">0</span> | সময়: <span id="game-timer">15</span>s</p>
             <div id="game-canvas-area"></div>
-            <button class="close-ui-btn" id="game-start-btn" onclick="initGame()">গেম শুরু করুন</button>
-            <button class="close-ui-btn" style="background:#444; margin-left:10px;" onclick="openModal('game-modal')">বন্ধ করুন</button>
+            <button class="close-ui-btn" id="game-start-btn" onclick="initGame()">শুরু করুন</button>
+            <button class="close-ui-btn" style="background:#444;" onclick="openModal('game-modal')">বন্ধ</button>
         </div>
     </div>
 
     <div class="overlay-bg" id="msg-modal">
         <div class="modal-card-ui">
-            <h2 id="msg-title-ui" style="color:var(--gold); font-family: 'Pacifico'; font-size: 2.5rem;"></h2>
-            <p id="msg-body-ui" style="margin-top:30px; font-size:1.5rem; line-height: 1.7;"></p>
-            <button class="close-ui-btn" onclick="openModal('msg-modal')">ধন্যবাদ অয়ন</button>
+            <h2 id="msg-title-ui" style="color:var(--gold); font-family: 'Pacifico';"></h2>
+            <p id="msg-body-ui" style="margin-top:20px;"></p>
+            <button class="close-ui-btn" onclick="openModal('msg-modal')">ধন্যবাদ</button>
         </div>
     </div>
 
     <div class="bottom-dolls">
-        <div class="doll-unit" onclick="triggerAlert('🧸 Teddy Message', 'ম্যাডাম জী, আপনি সবসময় এভাবেই হাসিখুশি থাকবেন! অয়নের এই দোয়া সবসময় আপনার সাথে আছে। ❤️')">
+        <div class="doll-unit" onclick="triggerAlert('🧸 Teddy', 'হাসিখুশি থাকবেন সবসময়! ❤️')">
             <div class="doll-icon-img">🧸</div>
-            <div class="doll-tag">CLICK ME</div>
+            <div class="doll-tag">MESSAGE</div>
         </div>
-        <div class="doll-unit" onclick="triggerAlert('🐰 Bunny Surprise', 'বিদ্বীয়া, আপনি অয়নের দেখা সেরা ম্যাডাম! আপনার প্রতিটি কথা অয়ন খুব যত্ন করে মনে রাখে। ✨')">
+        <div class="doll-unit" onclick="triggerAlert('🐰 Bunny', 'আপনি অয়নের দেখা সেরা ম্যাডাম! ✨')">
             <div class="doll-icon-img">🐰</div>
             <div class="doll-tag">SURPRISE</div>
         </div>
     </div>
 
     <script>
-        // 1. Clock & Date
+        // JS Logic remains same, adjusted for mobile triggers
         setInterval(() => {
             const now = new Date();
             document.getElementById('time-display').innerText = now.toLocaleTimeString();
-            document.getElementById('date-display').innerText = now.toLocaleDateString('bn-BD', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' });
+            document.getElementById('date-display').innerText = now.toLocaleDateString('bn-BD', { weekday: 'short', day: 'numeric', month: 'short' });
         }, 1000);
 
-        // 2. Advanced Typing
         const nameData = "Bidiwya";
         let cIdx = 0;
         function typeWriter() {
             if (cIdx < nameData.length) {
                 document.getElementById('type-text-target').innerHTML += nameData.charAt(cIdx++);
-                setTimeout(typeWriter, 250);
-            } else {
-                document.getElementById('cursor-blink').style.display = 'none';
+                setTimeout(typeWriter, 200);
             }
         }
 
-        // 3. Modal Engine
         function openModal(id) {
             const el = document.getElementById(id);
-            const isVisible = el.style.display === 'flex';
-            el.style.display = isVisible ? 'none' : 'flex';
-            if(id === 'game-modal' && isVisible) resetGameEngine();
+            el.style.display = (el.style.display === 'flex') ? 'none' : 'flex';
         }
 
         function triggerAlert(t, b) {
@@ -284,92 +236,66 @@
             openModal('msg-modal');
         }
 
-        // 4. Game Engine (FIXED)
         let score = 0, time = 15, gTimer, hTimer, gameRunning = false;
         function initGame() {
             if(gameRunning) return;
             gameRunning = true; score = 0; time = 15;
-            document.getElementById('live-score').innerText = score;
-            document.getElementById('game-timer').innerText = time;
             document.getElementById('game-start-btn').style.display = 'none';
             const area = document.getElementById('game-canvas-area');
-            area.innerHTML = "";
-
             gTimer = setInterval(() => {
                 time--;
                 document.getElementById('game-timer').innerText = time;
-                if(time <= 0) stopGame();
+                if(time <= 0) {
+                    clearInterval(gTimer); clearInterval(hTimer);
+                    gameRunning = false;
+                    document.getElementById('game-start-btn').style.display = 'inline-block';
+                    triggerAlert('গেম শেষ!', `আপনার স্কোর: ${score}`);
+                }
             }, 1000);
-
             hTimer = setInterval(() => {
                 const h = document.createElement('div');
-                h.className = 'target-heart';
-                h.innerText = ['💖','💗','💝','💕'][Math.floor(Math.random()*4)];
-                h.style.left = Math.random() * 88 + '%';
-                h.style.top = Math.random() * 88 + '%';
-                h.onclick = (e) => {
-                    e.stopPropagation();
-                    score++;
-                    document.getElementById('live-score').innerText = score;
-                    h.remove();
-                };
+                h.style.position = 'absolute';
+                h.style.left = Math.random() * 80 + '%';
+                h.style.top = Math.random() * 80 + '%';
+                h.style.fontSize = '30px';
+                h.innerText = '💖';
+                h.onclick = () => { score++; document.getElementById('live-score').innerText = score; h.remove(); };
                 area.appendChild(h);
-                setTimeout(() => { if(h) h.remove(); }, 850);
-            }, 600);
-        }
-        
-
-        function stopGame() {
-            clearInterval(gTimer); clearInterval(hTimer);
-            gameRunning = false;
-            document.getElementById('game-start-btn').style.display = 'inline-block';
-            document.getElementById('game-start-btn').innerText = "আবার খেলুন";
-            triggerAlert('গেম শেষ! 🥳', `অসাধারণ খেলেছেন বিদ্বীয়া! আপনার মোট স্কোর: ${score}`);
+                setTimeout(() => h.remove(), 800);
+            }, 700);
         }
 
-        function resetGameEngine() {
-            clearInterval(gTimer); clearInterval(hTimer);
-            gameRunning = false;
-            document.getElementById('game-canvas-area').innerHTML = "";
-            document.getElementById('game-start-btn').style.display = 'inline-block';
-        }
-
-        // 5. Stars Rating
         const starContainer = document.getElementById('star-row-ui');
-        const feedbackList = ["ওহ নো!", "উমম..", "ভালো", "বেশ ভালো", "দারুণ!", "অসাধারণ!", "সুপার!", "মাস্টারপিস!", "লেজেন্ডারি!", "অয়ন ধন্য! ❤️"];
         for(let i=1; i<=10; i++) {
-            let s = document.createElement('span'); s.innerText = '❤'; s.style.color = '#111';
+            let s = document.createElement('span'); s.innerText = '❤'; s.style.color = '#333';
             s.onclick = () => {
-                const allS = starContainer.children;
-                for(let j=0; j<10; j++) allS[j].style.color = (j < i) ? 'var(--pink)' : '#111';
-                document.getElementById('feedback-txt').innerText = feedbackList[i-1];
-                setTimeout(() => triggerAlert('ধন্যবাদ ম্যাডাম জী!', `অয়নকে ${i}/১০ রেটিং দেওয়ার জন্য অনেক ভালোবাসা!`), 500);
+                [...starContainer.children].forEach((star, index) => {
+                    star.style.color = (index < i) ? 'var(--pink)' : '#333';
+                });
+                setTimeout(() => triggerAlert('ধন্যবাদ!', `রেটিং দেওয়ার জন্য অনেক ভালোবাসা!`), 400);
             };
             starContainer.appendChild(s);
         }
 
-        // 6. Rain System
         function spawnRain(e) {
-            if(Math.random() > 0.3) return;
             const r = document.createElement('div');
             r.className = 'rain-element';
-            r.innerText = ['🌸','💖','🌹','✨','💝'][Math.floor(Math.random()*5)];
-            r.style.left = e.pageX + 'px';
-            r.style.top = e.pageY + 'px';
+            r.innerText = '🌸';
+            r.style.left = (e.pageX || e.touches[0].pageX) + 'px';
+            r.style.top = (e.pageY || e.touches[0].pageY) + 'px';
             document.body.appendChild(r);
             setTimeout(() => r.remove(), 2000);
         }
 
-        // 7. Particle Background
         const canv = document.getElementById('bg-canvas'), cx = canv.getContext('2d');
         canv.width = window.innerWidth; canv.height = window.innerHeight;
         let dots = [];
         class Dot {
-            constructor() { this.x = Math.random()*canv.width; this.y = Math.random()*canv.height; this.v = Math.random()*0.3 + 0.1; }
+            constructor() { this.x = Math.random()*canv.width; this.y = Math.random()*canv.height; this.v = Math.random()*0.5; }
             up() { this.y -= this.v; if(this.y < 0) this.y = canv.height; }
-            dr() { cx.fillStyle = 'rgba(255, 77, 109, 0.2)'; cx.beginPath(); cx.arc(this.x, this.y, 1.3, 0, Math.PI*2); cx.fill(); }
+            dr() { cx.fillStyle = 'rgba(255, 77, 109, 0.3)'; cx.beginPath(); cx.arc(this.x, this.y, 1, 0, Math.PI*2); cx.fill(); }
         }
-        for(let i=0; i<150; i++) dots.push(new Dot());
+        for(let i=0; i<80; i++) dots.push(new Dot());
         function loop() { cx.clearRect(0,0,canv.width,canv.height); dots.forEach(d=>{d.up(); d.dr();}); requestAnimationFrame(loop); }
 
         window.onload = () => { loop(); setTimeout(typeWriter, 1000); };
